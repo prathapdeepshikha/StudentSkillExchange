@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | SkillExchange</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #243047;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e1e6f0;
+        }
+
+        .logo {
+            color: #3659c9;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #3659c9, #687de5);
+            color: white;
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .welcome h1 {
+            margin-top: 0;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            line-height: 1.6;
+        }
+
+        .section-title {
+            margin-top: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(30, 50, 90, 0.07);
+        }
+
+        .card h3 {
+            color: #3659c9;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #657188;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 17px;
+            margin-top: 10px;
+            border-radius: 7px;
+            background: #3659c9;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .profile {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .profile p {
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .logout-button {
+            border: none;
+            border-radius: 7px;
+            padding: 10px 16px;
+            background: #e9edfa;
+            color: #243047;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 22px;
+            text-align: center;
+            background: #1b2c55;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">SkillExchange</a>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout-button" type="submit">Logout</button>
+    </form>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>
+            Welcome,
+            <span th:text="${student != null ? student.fullName : 'Student'}">
+                Student
+            </span>!
+        </h1>
+
+        <p>
+            Welcome to your Student Skill Exchange dashboard.
+            Discover skills, share your knowledge, and connect
+            with fellow students.
+        </p>
+    </section>
+
+    <h2 class="section-title">Your Dashboard</h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>View your student information and the skills you can teach.</p>
+            <a href="#profile" class="button">View Profile</a>
+        </div>
+
+        <div class="card">
+            <h3>Browse Skills</h3>
+            <p>Discover skills offered by other students in your community.</p>
+            <a th:href="@{/skills}" class="button">Browse Skills</a>
+        </div>
+
+        <div class="card">
+            <h3>Skill Exchange</h3>
+            <p>Explore opportunities to learn from other students and exchange knowledge.</p>
+            <a th:href="@{/skills}" class="button">Explore Exchanges</a>
+        </div>
+
+    </section>
+
+    <section class="profile" id="profile">
+        <h2>My Profile Details</h2>
+
+        <div th:if="${student != null}">
+            <p>
+                <strong>Full Name:</strong>
+                <span th:text="${student.fullName}"></span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span th:text="${student.email}"></span>
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                <span th:text="${student.department != null and !student.department.isEmpty() ? student.department : 'Not provided'}"></span>
+            </p>
+
+            <p>
+                <strong>Skills I Can Teach:</strong>
+                <span th:text="${student.skills != null and !student.skills.isEmpty() ? student.skills : 'Not provided'}"></span>
+            </p>
+        </div>
+
+        <p th:if="${student == null}">
+            Student profile details could not be found.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Student Skill Exchange Platform | Learn, Share, Connect
+</footer>
+
+</body>
+</html>
